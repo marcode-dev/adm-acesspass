@@ -1,0 +1,26 @@
+.evento-card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.evento-card img{
+    height:180px;
+    object-fit:cover;
+}
+
+.progress{
+    height:10px;
+    border-radius:30px;
+}
+
+.progress-bar{
+    background:#003b73;
+}
+
+.nav-tabs .nav-link.active{
+    background:#003b73;
+    color:#fff;
+    border-radius:12px 12px 0 0;
+}
