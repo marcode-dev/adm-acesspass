@@ -36,7 +36,7 @@
             @forelse($todos as $evento)
                 <a href="{{ route('eventos.admin', $evento->id) }}" class="block no-underline text-inherit transition-transform hover:scale-[1.01]">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-full">
-                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset('storage/' . $evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
+                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
                             <span class="absolute top-4 left-4 {{ $evento->status === 'ativo' ? 'bg-[#22c55e]' : ($evento->status === 'agendado' ? 'bg-[#0f4c81]' : 'bg-slate-500') }} text-white font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                                 {{ ucfirst($evento->status ?? 'ativo') }}
                             </span>
@@ -64,7 +64,7 @@
             @forelse($ativos as $evento)
                 <a href="{{ route('eventos.admin', $evento->id) }}" class="block no-underline text-inherit transition-transform hover:scale-[1.01]">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-full">
-                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset('storage/' . $evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
+                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
                             <span class="absolute top-4 left-4 bg-[#22c55e] text-white font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                                 Ativo
                             </span>
@@ -92,7 +92,7 @@
             @forelse($agendados as $evento)
                 <a href="{{ route('eventos.admin', $evento->id) }}" class="block no-underline text-inherit transition-transform hover:scale-[1.01]">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-full">
-                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset('storage/' . $evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
+                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
                             <span class="absolute top-4 left-4 bg-[#0f4c81] text-white font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                                 Agendado
                             </span>
@@ -120,7 +120,7 @@
             @forelse($finalizados as $evento)
                 <a href="{{ route('eventos.admin', $evento->id) }}" class="block no-underline text-inherit transition-transform hover:scale-[1.01]">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col h-full">
-                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset('storage/' . $evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
+                        <div class="h-44 bg-slate-200 relative bg-cover bg-center" style="background-image: url('{{ $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop' }}');">
                             <span class="absolute top-4 left-4 bg-slate-500 text-white font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                                 Finalizado
                             </span>

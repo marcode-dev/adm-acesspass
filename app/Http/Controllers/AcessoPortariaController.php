@@ -17,21 +17,37 @@ class AcessoPortariaController extends Controller
             'evento_id' => 'required|exists:eventos,id',
         ]);
 
-        // 1. Valida se a senha digitada confere com a do usuário logado
-        if (! Hash::check($request->senha, auth()->user()->password)) {
+        $usuario = auth()->user();
+
+        if (! $usuario) {
+            return back()->withErrors(['senha' => 'Você precisa estar autenticado para acessar a portaria.']);
+        }
+
+        if (! Hash::check($request->senha, $usuario->password)) {
             return back()->withErrors(['senha' => 'Senha incorreta!']);
         }
 
-        // Busca o evento para passar os dados para a portaria
         $evento = Evento::findOrFail($request->evento_id);
 
-        // 2. Gera um token/parâmetros seguros com tempo de expiração (ex: 1 minuto)
-        $urlPortaria = env('URL_PROJETO_PORTARIA').'/sso-login';
+        $baseUrlPortaria = config('services.portaria.base_url') ?? env('PORTARIA_BASE_URL');
 
-        // Dados de acesso e do evento para sincronização
+        if (empty($baseUrlPortaria)) {
+            $baseUrlPortaria = rtrim(config('app.url', 'http://localhost'), '/').'/LARAVEL/portaria-acesspass/public';
+        } elseif (! Str::startsWith($baseUrlPortaria, ['http://', 'https://'])) {
+            $baseUrlPortaria = rtrim(config('app.url', 'http://localhost'), '/').'/'.ltrim($baseUrlPortaria, '/');
+        }
+
+        $baseUrlPortaria = rtrim($baseUrlPortaria, '/');
+
+        if (Str::endsWith($baseUrlPortaria, '/portaria')) {
+            $baseUrlPortaria = substr($baseUrlPortaria, 0, -strlen('/portaria'));
+        }
+
+        $urlPortaria = $baseUrlPortaria.'/sso-login';
+
         $dadosAcesso = [
-            'user_id' => auth()->user()->id,
-            'email' => auth()->user()->email,
+            'user_id' => $usuario->id,
+            'email' => $usuario->email,
             'evento_id' => $evento->id,
             'evento_nome' => $evento->nome,
             'evento_capacidade' => $evento->capacidade,
@@ -39,17 +55,18 @@ class AcessoPortariaController extends Controller
             'expires' => now()->addMinute()->timestamp,
         ];
 
-        // Recuperar e decodificar a chave secreta compartilhada
         $rawKey = config('services.shared_secret');
+        if (! $rawKey) {
+            return back()->withErrors(['senha' => 'A chave compartilhada da integração não foi configurada.']);
+        }
+
         if (Str::startsWith($rawKey, 'base64:')) {
             $rawKey = base64_decode(substr($rawKey, 7));
         }
 
-        // Instancia o criptografador nativo do Laravel com a chave compartilhada
         $encrypter = new Encrypter($rawKey, 'AES-256-CBC');
         $token = $encrypter->encrypt($dadosAcesso);
 
-        // 3. Redireciona o usuário para o Projeto B passando o token
         return redirect()->away($urlPortaria.'?token='.urlencode($token));
     }
 }

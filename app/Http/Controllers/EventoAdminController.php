@@ -25,8 +25,15 @@ class EventoAdminController extends Controller
 
         $porHora = $this->buildFluxoPorIntervalos($evento, $visitantes);
 
-        $picoHora = collect($porHora)->sortDesc()->keys()->first();
-        $picoEntrada = ($totalVisitantes > 0 && $picoHora) ? $picoHora : '—';
+        $maxCount = count($porHora) ? max($porHora) : 0;
+        $picoEntrada = '—';
+
+        if ($totalVisitantes > 0 && $maxCount > 0) {
+            $picoEntrada = collect($porHora)
+                ->filter(fn ($count) => $count === $maxCount)
+                ->keys()
+                ->first();
+        }
 
         $ranking = $turmas->sortByDesc('alunos_count')->values();
         $turmaLider = $ranking->first();
@@ -50,11 +57,25 @@ class EventoAdminController extends Controller
         }
 
         foreach ($visitantes as $visitante) {
-            if (!$visitante->created_at) {
+            $entrada = null;
+
+            if (!empty($visitante->entrada)) {
+                try {
+                    $entrada = Carbon::parse($visitante->entrada);
+                } catch (\Exception $e) {
+                    $entrada = null;
+                }
+            }
+
+            if (! $entrada && $visitante->created_at) {
+                $entrada = $visitante->created_at;
+            }
+
+            if (! $entrada) {
                 continue;
             }
 
-            $registroMinutos = ($visitante->created_at->hour * 60) + $visitante->created_at->minute;
+            $registroMinutos = ($entrada->hour * 60) + $entrada->minute;
 
             if ($registroMinutos < $inicioMinutos || $registroMinutos > $fimMinutos) {
                 continue;
@@ -118,6 +139,32 @@ class EventoAdminController extends Controller
         $section = 'configuracoes';
 
         return view('evento.admin', compact('evento', 'section'));
+    }
+
+    public function atualizarConfiguracoes(Request $request, Evento $evento)
+    {
+        abort_unless($evento->user_id === auth()->id(), 403);
+
+        $dados = $request->validate([
+            'nome' => 'nullable|string|max:255',
+            'data' => 'nullable|date',
+            'status' => 'nullable|in:agendado,ativo,finalizado',
+            'capacidade' => 'nullable|integer|min:0',
+            'local' => 'nullable|string|max:255',
+            'descricao' => 'nullable|string',
+            'foto_capa' => 'nullable|image|max:5120',
+        ]);
+
+        if ($request->hasFile('foto_capa')) {
+            $nomeArquivo = time().'_'.$request->file('foto_capa')->getClientOriginalName();
+            $request->file('foto_capa')->move(public_path('images/eventos'), $nomeArquivo);
+            $dados['foto'] = 'images/eventos/' . $nomeArquivo;
+        }
+
+        $evento->fill($dados);
+        $evento->save();
+
+        return redirect()->route('eventos.admin.configuracoes', $evento->id)->with('sucesso', 'Configurações atualizadas com sucesso.');
     }
 
     public function importar(Evento $evento)

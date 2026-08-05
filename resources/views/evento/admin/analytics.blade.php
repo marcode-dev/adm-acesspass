@@ -55,8 +55,8 @@
             <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-2 flex flex-col justify-between min-h-[340px]">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h2 class="text-xs font-bold text-slate-800 uppercase tracking-widest">Fluxo de Pessoas por Hora</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Distribuição do volume de acessos ao longo do dia</p>
+                        <h2 class="text-xs font-bold text-slate-800 uppercase tracking-widest">Fluxo de Pessoas a cada 10 minutos</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Distribuição do volume de acessos em intervalos de 10 minutos</p>
                     </div>
                     <span class="inline-flex items-center gap-1.5 bg-red-50 text-[#e30613] font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-[#e30613] animate-ping"></span> LIVE

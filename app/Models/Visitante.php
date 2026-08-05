@@ -12,6 +12,7 @@ class Visitante extends Model
         'telefone',
         'evento_id',
         'turma_id',
+        'entrada',
     ];
 
     public function evento()

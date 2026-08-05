@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Aluno;
 use App\Models\Evento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash; // 🌟 IMPORTANTE: Para validar a senha forte
 use Illuminate\Validation\Rules\Password;       // 🌟 IMPORTANTE: Para criptografar a senha
 
@@ -85,7 +87,9 @@ class EventoController extends Controller
         $evento = Evento::where('user_id', auth()->id())->findOrFail($id);
 
         if ($request->hasFile('foto')) {
-            $evento->foto = $request->file('foto')->store('eventos', 'public');
+            $nomeArquivo = time().'_'.$request->file('foto')->getClientOriginalName();
+            $caminho = $request->file('foto')->move(public_path('images/eventos'), $nomeArquivo);
+            $evento->foto = 'images/eventos/' . $nomeArquivo;
             $evento->save();
         }
 
@@ -108,8 +112,15 @@ class EventoController extends Controller
 
         $porHora = $this->buildFluxoPorIntervalos($evento, $visitantes);
 
-        $picoHora = collect($porHora)->sortDesc()->keys()->first();
-        $picoEntrada = ($totalVisitantes > 0 && $picoHora) ? $picoHora : '—';
+        $maxCount = count($porHora) ? max($porHora) : 0;
+        $picoEntrada = '—';
+
+        if ($totalVisitantes > 0 && $maxCount > 0) {
+            $picoEntrada = collect($porHora)
+                ->filter(fn ($count) => $count === $maxCount)
+                ->keys()
+                ->first();
+        }
 
         $ranking = $turmas->sortByDesc('alunos_count')->values();
         $turmaLider = $ranking->first();
@@ -134,11 +145,25 @@ class EventoController extends Controller
         }
 
         foreach ($visitantes as $visitante) {
-            if (!$visitante->created_at) {
+            $entrada = null;
+
+            if (! empty($visitante->entrada)) {
+                try {
+                    $entrada = Carbon::parse($visitante->entrada);
+                } catch (\Exception $e) {
+                    $entrada = null;
+                }
+            }
+
+            if (! $entrada && $visitante->created_at) {
+                $entrada = $visitante->created_at;
+            }
+
+            if (! $entrada) {
                 continue;
             }
 
-            $registroMinutos = ($visitante->created_at->hour * 60) + $visitante->created_at->minute;
+            $registroMinutos = ($entrada->hour * 60) + $entrada->minute;
 
             if ($registroMinutos < $inicioMinutos || $registroMinutos > $fimMinutos) {
                 continue;

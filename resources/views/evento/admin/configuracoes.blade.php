@@ -1,4 +1,4 @@
-<form action="#" method="POST" enctype="multipart/form-data" id="formAdminEvento">
+<form action="{{ route('eventos.admin.configuracoes.update', $evento->id) }}" method="POST" enctype="multipart/form-data" id="formAdminEvento">
                 @csrf
                 @method('PUT')
 
@@ -15,6 +15,10 @@
                         <button type="submit" id="btnSalvarTudo" class="flex items-center gap-2 px-5 py-2.5 bg-[#FF0000] text-white font-medium text-sm rounded-lg hover:bg-[#d90000] transition-colors shadow-sm">
                             <i data-lucide="save" class="w-4 h-4"></i>
                             SALVAR TUDO
+                        </button>
+                        <button type="button" id="btnExcluirEvento" class="flex items-center gap-2 px-5 py-2.5 bg-[#c81f2f] text-white font-medium text-sm rounded-lg hover:bg-[#a10e21] transition-colors shadow-sm">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            EXCLUIR EVENTO
                         </button>
                     </div>
                 </div>
@@ -82,7 +86,7 @@
                                 <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 items-start sm:items-center lg:items-start xl:items-center">
                                     <div class="w-32 h-20 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0 border border-slate-700 overflow-hidden relative group">
                                         <div class="absolute inset-0 bg-cover bg-center opacity-60" 
-                                             style="background-image: url('{{ $evento->foto_capa ? asset('images/eventos/' . $evento->foto_capa) : ( $evento->imagem ? asset('images/eventos/' . $evento->imagem) : 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=150&auto=format&fit=crop' ) }}');">
+                                             style="background-image: url('{{ $evento->foto_capa ? asset('images/eventos/' . $evento->foto_capa) : ( $evento->imagem ? asset('images/eventos/' . $evento->imagem) : ( $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=150&auto=format&fit=crop' ) ) }}');">
                                         </div>
                                         <i data-lucide="server" class="w-6 h-6 text-white relative z-10 opacity-80"></i>
                                     </div>
@@ -105,4 +109,9 @@
 
                     </div>
                 </div>
+            </form>
+
+            <form id="formExcluirEvento" action="{{ route('eventos.destroy', $evento->id) }}" method="POST" class="hidden">
+                @csrf
+                @method('DELETE')
             </form>

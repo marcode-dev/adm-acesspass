@@ -53,6 +53,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/eventos/{evento}/admin/pessoas/{visitante}/editar', [EventoAdminController::class, 'updatePessoa'])->name('eventos.admin.pessoas.update');
     Route::post('/eventos/{evento}/admin/pessoas/{visitante}/remover', [EventoAdminController::class, 'destroyPessoa'])->name('eventos.admin.pessoas.destroy');
     Route::get('/eventos/{evento}/admin/configuracoes', [EventoAdminController::class, 'configuracoes'])->name('eventos.admin.configuracoes');
+    Route::put('/eventos/{evento}/admin/configuracoes', [EventoAdminController::class, 'atualizarConfiguracoes'])->name('eventos.admin.configuracoes.update');
     Route::get('/eventos/{evento}/admin/importar', [EventoAdminController::class, 'importar'])->name('eventos.admin.importar');
 
     // Novas rotas da tela de mídia isolada

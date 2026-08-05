@@ -69,6 +69,7 @@ class ImportacaoController extends Controller
             $nome = trim($dadosMapeados['nome'] ?? '');
             $turmaNome = trim($dadosMapeados['turma'] ?? '');
             $telefone = trim($dadosMapeados['telefone'] ?? '');
+            $entrada = trim($dadosMapeados['entrada'] ?? '');
 
             if ($nome === '' || $turmaNome === '') {
                 $invalidos++;
@@ -85,8 +86,13 @@ class ImportacaoController extends Controller
                 ],
                 [
                     'telefone' => $telefone,
+                    'entrada' => $entrada ?: null,
                 ]
             );
+
+            if (! $visitante->wasRecentlyCreated && $entrada && ! $visitante->entrada) {
+                $visitante->update(['entrada' => $entrada]);
+            }
 
             if ($visitante->wasRecentlyCreated) {
                 $importados++;
@@ -122,6 +128,7 @@ class ImportacaoController extends Controller
             $nome = trim((string) ($item['nome'] ?? $item['name'] ?? ''));
             $turmaNome = trim((string) ($item['curso'] ?? $item['turma'] ?? $item['class'] ?? ''));
             $telefone = trim((string) ($item['telefone'] ?? $item['celular'] ?? ''));
+            $entrada = trim((string) ($item['entrada'] ?? $item['entry'] ?? ''));
 
             if ($nome === '' || $turmaNome === '') {
                 $invalidos++;
@@ -138,8 +145,13 @@ class ImportacaoController extends Controller
                 ],
                 [
                     'telefone' => $telefone,
+                    'entrada' => $entrada ?: null,
                 ]
             );
+
+            if (! $visitante->wasRecentlyCreated && $entrada && ! $visitante->entrada) {
+                $visitante->update(['entrada' => $entrada]);
+            }
 
             if ($visitante->wasRecentlyCreated) {
                 $importados++;
@@ -171,6 +183,8 @@ class ImportacaoController extends Controller
                 $resultado['turma'] = $valor;
             } elseif (str_contains($coluna, 'telefone')) {
                 $resultado['telefone'] = $valor;
+            } elseif (str_contains($coluna, 'entrada') || str_contains($coluna, 'entry')) {
+                $resultado['entrada'] = $valor;
             }
         }
 

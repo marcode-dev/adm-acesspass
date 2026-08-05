@@ -35,5 +35,8 @@ return [
         ],
     ],
     'shared_secret' => env('SHARED_PROJECT_SECRET'),
+    'portaria' => [
+        'base_url' => env('PORTARIA_BASE_URL', 'http://localhost/LARAVEL/portaria-acesspass/public'),
+    ],
 
 ];

@@ -32,7 +32,7 @@
                     <tr>
                         <td class="px-4 py-3 text-sm text-slate-700">{{ $visitante->nome }}</td>
                         <td class="px-4 py-3 text-sm text-slate-700">{{ $visitante->turma?->nome ?? 'Sem turma' }}</td>
-                        <td class="px-4 py-3 text-sm text-slate-700">{{ $visitante->created_at ? $visitante->created_at->format('H:i') : '—' }}</td>
+                        <td class="px-4 py-3 text-sm text-slate-700">{{ $visitante->entrada ? $visitante->entrada : ($visitante->created_at ? $visitante->created_at->format('H:i') : '—') }}</td>
                         <td class="px-4 py-3 text-sm">
                             <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Cadastrado</span>
                         </td>

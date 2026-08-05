@@ -27,7 +27,7 @@
         <aside class="w-full md:w-[260px] bg-[#ebf1f9] p-4 flex flex-col gap-6 border-r border-[#e2e8f0] overflow-y-auto shrink-0">
             <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200/60">
                 <div class="w-full h-28 bg-slate-300 rounded-lg mb-3 bg-cover bg-center"
-                    style="background-image: url('{{ $evento->foto ? asset('storage/' . $evento->foto) : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=300&auto=format&fit=crop' }}');">
+                    style="background-image: url('{{ $evento->foto ? asset($evento->foto) : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=300&auto=format&fit=crop' }}');">
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <span class="self-start px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-red-100 text-[#e30613]">
@@ -165,6 +165,17 @@
 
     if (btnAbrirModalConfig) {
         btnAbrirModalConfig.addEventListener('click', abrirModalPortaria);
+    }
+
+    const btnExcluirEvento = document.getElementById('btnExcluirEvento');
+    const formExcluirEvento = document.getElementById('formExcluirEvento');
+
+    if (btnExcluirEvento && formExcluirEvento) {
+        btnExcluirEvento.addEventListener('click', () => {
+            if (confirm('Tem certeza que deseja excluir este evento? Esta ação não pode ser desfeita.')) {
+                formExcluirEvento.submit();
+            }
+        });
     }
 
     if (btnFecharModal) {
