@@ -1,59 +1,97 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Administração AcessPass
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Descrição geral
 
-## About Laravel
+Acesso Pass é um sistema de gestão de eventos e controle de portaria desenvolvido em Laravel. O projeto permite criar e administrar eventos, turmas, alunos e visitantes, com dashboards analíticos e importação de listas por CSV/JSON.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Funcionalidades principais
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Autenticação de usuários
+- CRUD de eventos, turmas e alunos
+- Portal administrativo de evento com abas de analytics, pessoas, configurações e importação
+- Upload de mídia para eventos
+- Dashboard de fluxo de entrada e ranking de turmas
+- Registro e gerenciamento de visitantes
+- Importação de visitantes via CSV ou JSON
+- Controle de portaria para validação de acesso
+- Interfaces protegidas por usuário proprietário do evento
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologias utilizadas
 
-## Learning Laravel
+- PHP 8.2
+- Laravel 12
+- Tailwind CSS
+- Vite
+- Alpine.js
+- Axios
+- SQLite / banco de dados configurável via `.env`
+- Pest PHP para testes
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Fluxo do sistema
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Usuário faz login no sistema
+2. Acessa o dashboard principal
+3. Cria um evento e define dados como nome, categoria, data, horários, local e capacidade
+4. Faz upload de imagem/mídia do evento
+5. Administra o evento pelo painel de eventos:
+   - visualiza analytics e fluxo de visitantes
+   - gerencia pessoas e turmas
+   - ajusta configurações do evento
+   - importa listas de visitantes
+6. Registra visitantes pela portaria ou via importação
+7. Visualiza relatórios de entradas e presença no evento
 
-## Laravel Sponsors
+## Estrutura do projeto
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- `app/Http/Controllers/` — controllers do sistema
+- `app/Models/` — modelos Eloquent: Evento, Turma, Aluno, Visitante, User
+- `database/migrations/` — migrações de banco de dados
+- `resources/views/` — views Blade para dashboard, evento, turma, aluno e auth
+- `routes/web.php` — rotas web principais do sistema
+- `public/` — assets públicos e imagens de evento
+- `tests/` — testes automatizados
 
-### Premium Partners
+## Instalação
+[](https://github.com/marcode-dev/portaria-acesspass#instala%C3%A7%C3%A3o)
+Pré-requisitos:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2+
+- Composer
+- Node.js e npm
+Passos:
 
-## Contributing
+```
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Para rodar localmente:
 
-## Code of Conduct
+```
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Acesse a aplicação em [http://localhost:8000](http://localhost:8000/).
 
-## Security Vulnerabilities
+## Rotas principais
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- `/` — redireciona para o login
+- `/dashboard` — dashboard principal
+- `/dashboard-admin` — dashboard administrativo
+- `/eventos` — lista de eventos
+- `/eventos/create` — criar evento
+- `/eventos/{evento}/admin` — painel administrativo do evento
+- `/eventos/{evento}/admin/analytics` — analytics do evento
+- `/eventos/{evento}/admin/pessoas` — gerenciamento de pessoas/visitantes
+- `/eventos/{evento}/admin/configuracoes` — configurações do evento
+- `/eventos/{id}/midia` — tela de upload de mídia do evento
+- `/importacao` — importação de visitantes por arquivo
+- `/portaria` — acesso à portaria
+- `/profile` — edição de perfil de usuário
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Status do projeto
+- Funcionalidades principais implementadas para gestão de eventos, portaria e importação de visitantes
