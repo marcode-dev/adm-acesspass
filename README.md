@@ -4,6 +4,15 @@
 
 Acesso Pass é um sistema de gestão de eventos e controle de portaria desenvolvido em Laravel. O projeto permite criar e administrar eventos, turmas, alunos e visitantes, com dashboards analíticos e importação de listas por CSV/JSON.
 
+## Capturas do sistema
+
+<div align="center">
+  <img src="public/images/screenshots/login.png" alt="Tela de login" width="420" />
+  <img src="public/images/screenshots/painel-administrativo-entradas.png" alt="Painel administrativo de entradas" width="420" />
+  <img src="public/images/screenshots/painel-administrativo-analytics.png" alt="Analytics do painel administrativo" width="420" />
+  <img src="public/images/screenshots/configuracoes-evento.png" alt="Configurações do evento" width="420" />
+</div>
+
 ## Funcionalidades principais
 
 - Autenticação de usuários
@@ -52,7 +61,7 @@ Acesso Pass é um sistema de gestão de eventos e controle de portaria desenvolv
 - `tests/` — testes automatizados
 
 ## Instalação
-[](https://github.com/marcode-dev/portaria-acesspass#instala%C3%A7%C3%A3o)
+
 Pré-requisitos:
 
 - PHP 8.2+
